@@ -41,7 +41,7 @@ strategy:
   methods_per_group: 4
   group_keep: 2
   final_keep: 4
-  lineage_mode: soft
+  lineage_mode: strict
   replenish_enabled: true
   replenish_intra_max: 4
   replenish_intra_keep: 2
