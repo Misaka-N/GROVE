@@ -1,0 +1,106 @@
+{
+  "counts": {
+    "splits": {
+      "1": {
+        "train": 770,
+        "valid": 111
+      },
+      "2": {
+        "train": 770,
+        "valid": 111
+      },
+      "3": {
+        "train": 770,
+        "valid": 111
+      },
+      "4": {
+        "train": 770,
+        "valid": 111
+      },
+      "5": {
+        "train": 770,
+        "valid": 111
+      }
+    },
+    "test": 221
+  },
+  "evaluator": {
+    "adapter": "tdc_benchmark_group",
+    "implementation": "PyTDC ADMET_Group.evaluate_many(predictions_list)",
+    "required_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "metric": {
+    "aggregation": "mean_and_std_over_seeds",
+    "direction": "maximize",
+    "formula": "spearmanr(y_true, y_pred)",
+    "name": "spearman",
+    "primary_value": "mean",
+    "tdc_round_digits": 3
+  },
+  "preparer": {
+    "adapter": "tdc_admet"
+  },
+  "references": [
+    "https://tdcommons.ai/single_pred_tasks/adme/",
+    "https://tdcommons.ai/benchmark/admet_group/clearance_microsome_az/"
+  ],
+  "rules": {
+    "external_target_lookup": "prohibited",
+    "general_purpose_pretrained_models": "allowed",
+    "private_test_feedback": false
+  },
+  "runtime": {
+    "entrypoint": "solution.py",
+    "task_data_dir": "/data",
+    "workspace_dir": "/workspace"
+  },
+  "schema": {
+    "drug_column": "Drug",
+    "id_column": "Drug_ID",
+    "sample_id_column": "Sample_ID",
+    "target_column": "Y"
+  },
+  "source": {
+    "benchmark": "clearance_microsome_az",
+    "group": "admet_group",
+    "package": "PyTDC",
+    "package_version": "1.1.15"
+  },
+  "split": {
+    "method": "scaffold",
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "split_type": "default",
+    "test": "PyTDC ADMET_Group fixed test split",
+    "train_valid": "PyTDC get_train_valid_split(split_type='default')"
+  },
+  "submission_artifact": {
+    "filename_template": "seed_{seed}.parquet",
+    "formats": [
+      "parquet"
+    ],
+    "required_columns": [
+      "Sample_ID",
+      "Y"
+    ],
+    "test_rows_per_seed": 221
+  },
+  "target": {
+    "description": "Upstream PyTDC ADMET endpoint label or continuous value",
+    "name": "Y"
+  },
+  "task_id": "clearance_microsome_az",
+  "task_type": "regression",
+  "title": "clearance_microsome_az"
+}

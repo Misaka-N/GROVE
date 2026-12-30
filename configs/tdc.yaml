@@ -1,0 +1,74 @@
+# Template configuration for TDC ADMET tasks.
+# Replace all placeholder paths and model settings before running.
+benchmark: tdc
+task: <task_name>
+
+model:
+  base_url: https://api.example.com/v1
+  api_key_env: LLM_API_KEY
+  api_style: openai-responses
+  thinking_format: openai
+  name: your-model-name
+  thinking: high
+  context_window: 128000
+  max_tokens: 65536
+
+env:
+  apptainer: apptainer
+  image: /path/to/tdc-base.sif
+  node_root: /path/to/node
+  pi_modules: /path/to/pi/node_modules
+  python: /env/venv/bin/python
+  benchmark_opts:
+    public_dir: /path/to/tdc/tasks/<task_name>/public
+    instructions: README.md
+    task_metadata: /path/to/tdc/tasks/<task_name>/public/task.json
+    benchmark_data_root: /path/to/tdc/tasks/<task_name>/private/official_data
+    scoring_python: /path/to/tdc-eval/bin/python
+    task_venv: /path/to/tdc/venv
+
+resources:
+  enable_gpu: true
+  explore_workers: 6
+  screen_workers: 16
+  screen_cpus_per_worker: 3
+  collab_workers: 4
+  collab_cpus_per_worker: 3
+  eval_workers: 4
+
+strategy:
+  groups: 4
+  methods_per_group: 4
+  group_keep: 2
+  final_keep: 4
+  lineage_mode: soft
+  replenish_enabled: true
+  replenish_intra_max: 4
+  replenish_intra_keep: 2
+  replenish_inter_max: 2
+  rollout_mode: sequential
+  rollouts_per_dimension: 2
+  steps_per_rollout: 8
+  dimensions:
+    - id: representation
+      name: Representation
+      scope: Molecular encoding and legal features
+      exclude: Predictive model family
+    - id: model
+      name: Model and fitting
+      scope: Predictor family and fitting
+      exclude: Independent molecular encoding
+
+budget:
+  total_research_seconds: 14400
+  explore_seconds: 1800
+  audit_timeout_seconds: 600
+  recombine_reserve_seconds: 480
+  screen_max_seconds: 9000
+  collab_seconds: 3600
+  step_timeout_seconds: 900
+  min_effective_step_seconds: 300
+  select_timeout_seconds: 300
+  eval_timeout_seconds: 2700
+  proposal_timeout_seconds: 300
+  max_screen_success_per_step: 1

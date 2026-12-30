@@ -1,0 +1,108 @@
+{
+  "counts": {
+    "splits": {
+      "1": {
+        "train": 637,
+        "valid": 91
+      },
+      "2": {
+        "train": 637,
+        "valid": 91
+      },
+      "3": {
+        "train": 637,
+        "valid": 91
+      },
+      "4": {
+        "train": 637,
+        "valid": 91
+      },
+      "5": {
+        "train": 637,
+        "valid": 91
+      }
+    },
+    "test": 182
+  },
+  "evaluator": {
+    "adapter": "tdc_benchmark_group",
+    "implementation": "PyTDC ADMET_Group.evaluate_many(predictions_list)",
+    "required_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "metric": {
+    "aggregation": "mean_and_std_over_seeds",
+    "direction": "minimize",
+    "formula": "mean(abs(y_true - y_pred))",
+    "name": "mae",
+    "primary_value": "mean",
+    "tdc_round_digits": 3
+  },
+  "preparer": {
+    "adapter": "tdc_admet"
+  },
+  "references": [
+    "https://tdcommons.ai/single_pred_tasks/adme/",
+    "https://tdcommons.ai/benchmark/admet_group/caco2_wang/"
+  ],
+  "rules": {
+    "external_target_lookup": "prohibited",
+    "general_purpose_pretrained_models": "allowed",
+    "private_test_feedback": false
+  },
+  "runtime": {
+    "entrypoint": "solution.py",
+    "task_data_dir": "/data",
+    "workspace_dir": "/workspace"
+  },
+  "schema": {
+    "drug_column": "Drug",
+    "id_column": "Drug_ID",
+    "sample_id_column": "Sample_ID",
+    "target_column": "Y"
+  },
+  "source": {
+    "benchmark": "Caco2_Wang",
+    "group": "admet_group",
+    "package": "PyTDC",
+    "package_version": "1.1.15"
+  },
+  "split": {
+    "method": "scaffold",
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "split_type": "default",
+    "test": "PyTDC ADMET_Group fixed test split",
+    "train_valid": "PyTDC get_train_valid_split(split_type='default')"
+  },
+  "submission_artifact": {
+    "filename_template": "seed_{seed}.parquet",
+    "formats": [
+      "parquet"
+    ],
+    "required_columns": [
+      "Sample_ID",
+      "Y"
+    ],
+    "test_rows_per_seed": 182
+  },
+  "target": {
+    "description": "log10 effective Caco-2 permeability on the upstream cm/s scale",
+    "name": "Y",
+    "stored_scale": "log10",
+    "upstream_unit": "cm/s"
+  },
+  "task_id": "caco2_wang",
+  "task_type": "regression",
+  "title": "Caco2_Wang"
+}

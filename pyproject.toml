@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grove"
+version = "1.0.0"
+description = "Autonomous scientific research via factorized exploration, progressive screening, and multi-agent collaboration"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6"]
+
+[project.optional-dependencies]
+tdc = ["pandas", "pyarrow", "scikit-learn", "scipy", "PyTDC"]
+
+[project.scripts]
+grove = "grove.run:main"
+grove-submit = "grove.cli.grove_submit:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+grove = ["prompts/*.md", "cli/grove-submit"]
