@@ -51,7 +51,7 @@ strategy:
   replenish_intra_max: 2
   replenish_intra_keep: 1
   replenish_inter_max: 2
-  lineage_mode: soft
+  lineage_mode: strict
   verify_screening_best_at_collab_start: true
 
 budget:
