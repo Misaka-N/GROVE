@@ -2,23 +2,6 @@
 
 **GROVE** is an autonomous scientific research framework that discovers, implements, screens, and collaboratively refines machine learning solutions under bounded compute and research budgets.
 
-## Overview
-
-GROVE structures autonomous research into three unified stages backed by isolated containers, Git worktrees, a local HTTP submission gateway, and a SQLite control store:
-
-1. **Exploration Space Construction**
-   - **Task Audit**: Inspects public data, task constraints, metrics, and runtime environment to synthesize a diagnostic report and decouple the problem into orthogonal exploration dimensions (automatically inferred or explicitly configured).
-   - **Factorized Exclusive Rollouts**: Runs independent sequential rollouts per dimension, progressively excluding previously proposed mechanisms to surface diverse tail methods.
-   - **Clustered Recombination**: Filters incompatible pairings, partitions the recombined pool into semantic clusters, selects representative initial methods per group, and preserves unselected proposals in a reserve pool.
-2. **Progressive Screening (Intra- and Inter-Group)**
-   - Executes each candidate method in its own Git worktree within bounded steps.
-   - Performs **intra-group screening** to identify strong direction-specific representatives, granting bounded recovery opportunities for fixable implementation failures rather than prematurely discarding promising ideas.
-   - Supports **dynamic replenishment** during active rounds from (or beyond) the reserve pool when principal branches require additional rounds and budget permits.
-   - Consolidates surviving representatives into **inter-group screening** to select diverse finalists for deep refinement.
-3. **Multi-Agent Collaboration**
-   - Restores each finalist worktree to its exact winning commit and launches fresh collaborative agent sessions with read-only access to shared scoreboards, peer notes, and peer code.
-   - Every collaboration submission freezes source code and runs asynchronous independent host-side re-execution and evaluation before updating shared standings.
-
 ## Project Structure
 
 ```text
